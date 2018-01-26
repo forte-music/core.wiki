@@ -56,8 +56,15 @@ The row headers indicate the container format and the column headers indicate
 the normalized field name. The value at the intersection is the descriptor for
 where the field can be found for the tag format.
 
-|         | [OGG][vorbis-metadata] | [MP3][mp3-metadata] | [MP4][mp4-metadata] |
-|:-------:|:----------------------:|:-------------------:|:-------------------:|
+For reference, here are links to the tag format specifications for tag formats we are supporting:
+* [OGG][vorbis-metadata]
+* [MP3][mp3-metadata]
+* [MP4][mp4-metadata]
+
+[FLAC isn't specified because it can use OGG Vorbis or ID3 tags for metadata.][flac-metadata]
+
+| field   | how it's resolved                                                  |
+|:-------:|:------------------------------------------------------------------:|
 | name    | handled by taglib ([title][title-taglib])                          |
 | track number  | handled by taglib ([track][track-taglib])                    |
 | album   | handled by taglib ([album][album-taglib])                          |
@@ -66,10 +73,6 @@ where the field can be found for the tag format.
 | album artwork | handled by taglib                                            |
 | artists  | handled by taglib (through PropertyMap's `ARTIST` because it exposes lists where possible) |
 | duration | handled by taglib (through AudioProperties duration)              |
-
-<small>
-[FLAC isn't specified because it can use OGG Vorbis or ID3 tags for metadata.][flac-metadata]
-</small>
 
 ### Artwork
 When adding a song to an album there can be multiple choices:
@@ -162,7 +165,7 @@ http://taglib.org/api/classTagLib_1_1Tag.html#a970c949d7544ed23f02ec54396d5882a
 [mp4-metadata]: https://developer.apple.com/library/content/documentation/QuickTime/QTFF/Metadata/Metadata.html#//apple_ref/doc/uid/TP40000939-CH1-SW43
 
 [schema]: https://github.com/forte-music/schema
-
 [picard]: https://picard.musicbrainz.org/
-[beets] http://beets.io/
+[beets]: http://beets.io/
 [lltag]: http://bgoglin.free.fr/lltag/
+[mp3-metadata]: http://id3.org/id3v2.3.0#Declared_ID3v2_frames
