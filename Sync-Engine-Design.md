@@ -69,7 +69,7 @@ For reference, here are links to the tag format specifications for tag formats w
 | track number  | handled by taglib ([track][track-taglib])                    |
 | album   | handled by taglib ([album][album-taglib])                          |
 | album year | handled by taglib ([year][year-taglib])                         |
-| album artist | handled by taglib (through PropertyMap's `ALBUMARTIST` key for everything except OGG where it is `PERFORMER` only the first value is used from the list) |
+| album artist | handled by taglib (through PropertyMap's `ALBUMARTIST` key for everything except OGG where it is `PERFORMER` only the first value is used from the list, might be able to use [unified-album-artist-pr] with modification) |
 | album artwork | handled by taglib                                            |
 | artists  | handled by taglib (through PropertyMap's `ARTIST` because it exposes lists where possible) |
 | duration | handled by taglib (through AudioProperties duration)              |
@@ -140,6 +140,8 @@ in front or the files can be transcoded at sync time.
 [artist-dupe]: https://distrokid.desk.com/customer/portal/articles/1329182-will-it-cause-problems-if-there-s-another-artist-with-the-same-name-as-me-
 
 [unified-artwork-pr]: https://github.com/taglib/taglib/pull/655
+
+[unified-album-artist-pr]: https://github.com/taglib/taglib/pull/716
 
 [taglib-rust]: https://github.com/ebassi/taglib-rust
 
