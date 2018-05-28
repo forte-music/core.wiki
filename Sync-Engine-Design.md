@@ -37,14 +37,27 @@ Syncing will be triggered manually. A set of new items is provided to the sync
 engine to add to the index. It is assumed music is well tagged. Tagging music is
 handled well by programs like [lltag], [beets] and [picard]. The files provided
 to the sync engine MUST be treated as read-only. The sync engine MUST not change
-the input (folders or files) in any way.
-
-# TODO: Removal
-# TODO: Update
+the input (folders or files) in any way. Importing the same files multiple times
+is a no-op.
 
 The sync engine is configured with the path to a directory on the local machine
 to watch. When a change is detected (either by diffing against last known state
 or by setting watches), the changed songs are updated
+
+
+Updates
+-------
+
+Once a file is imported, it is assumed that the file will never change. Updates 
+are a bit difficult to implement. We'll figure out a better way to handle this
+later.
+
+Removals
+--------
+
+If a file is deleted from disk, but a reference to it is still in the database.
+it should be removed. Syncing only adds new files. Like updates, we'll figure
+this out later.
 
 Normalization
 -------------
