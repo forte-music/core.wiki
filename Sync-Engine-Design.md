@@ -40,11 +40,6 @@ to the sync engine MUST be treated as read-only. The sync engine MUST not change
 the input (folders or files) in any way. Importing the same files multiple times
 is a no-op.
 
-The sync engine is configured with the path to a directory on the local machine
-to watch. When a change is detected (either by diffing against last known state
-or by setting watches), the changed songs are updated
-
-
 Updates
 -------
 
